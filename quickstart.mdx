@@ -1,0 +1,98 @@
+---
+title: Quickstart
+description: Create your first shipment and retrieve tracking details using the Shiprocket API in under five minutes.
+---
+
+## Overview
+
+You can create your first shipment and retrieve tracking details using the Shiprocket API in under five minutes. This guide walks you through obtaining credentials, installing a client, creating a test order, generating a label, and fetching tracking status.
+
+<Callout kind="info">
+Sign up for a Shiprocket account and verify your email before requesting API access. You need an active subscription to generate live labels.
+</Callout>
+
+## Prerequisites
+
+- A verified Shiprocket account
+- Your API key and secret from the dashboard
+- Basic knowledge of HTTP requests
+
+## Step-by-Step Setup
+
+<Steps>
+<Step title="Obtain API Credentials" icon="key">
+Log in to your Shiprocket dashboard and navigate to Settings. Generate a new API key pair. Store the key and secret securely. Never expose them in client-side code.
+</Step>
+
+<Step title="Install an HTTP Client" icon="download">
+Install a lightweight HTTP client for your language. The examples below use popular libraries.
+
+<CodeGroup tabs="cURL,JavaScript,Python">
+```bash
+curl --version
+```
+```javascript
+npm install axios
+```
+```python
+pip install requests
+```
+</CodeGroup>
+</Step>
+
+<Step title="Create a Test Order" icon="plus-circle">
+Send a POST request to create an order. Replace placeholders with your credentials and test data.
+
+```bash
+curl -X POST https://api.example.com/v1/external/orders \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{
+    "order_id": "TEST-1001",
+    "customer_name": "Alex Rivera",
+    "customer_email": "alex@example.com",
+    "pickup_location": "Primary",
+    "shipping_is_billing": true,
+    "length": 10,
+    "breadth": 15,
+    "height": 5,
+    "weight": 0.5
+  }'
+```
+</Step>
+
+<Step title="Generate a Shipping Label" icon="file-text">
+Once the order is created, request a label using the returned order ID.
+
+```bash
+curl -X GET https://api.example.com/v1/external/orders/TEST-1001/label \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+</Step>
+
+<Step title="Fetch Tracking Status" icon="truck">
+Track the shipment with a simple GET request.
+
+```bash
+curl -X GET https://api.example.com/v1/external/orders/TEST-1001/track \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+</Step>
+</Steps>
+
+## Next Steps
+
+Explore more advanced features using the resources below.
+
+<Columns cols={2}>
+<Card title="Authentication" icon="lock" href="/authentication" horizontal>
+Learn how to rotate keys and implement token refresh.
+</Card>
+<Card title="API Reference" icon="code" href="/api-reference" horizontal>
+View all available endpoints and response schemas.
+</Card>
+</Columns>
+
+<Callout kind="tip">
+Store your API key in an environment variable to avoid committing secrets to version control.
+</Callout>

@@ -1,0 +1,79 @@
+---
+title: Changelog
+description: Track recent API changes, new endpoints, and backward-incompatible updates.
+---
+
+## Overview
+
+Stay up to date with the latest changes to the Shiprocket External API. This changelog lists new features, improvements, and breaking changes so you can plan your integrations accordingly. Check back regularly or subscribe to notifications for updates.
+
+<Callout kind="info">
+  All changes are backward compatible unless marked as breaking. Review the migration guides for any version 2.0 updates.
+</Callout>
+
+<Update label="2024-10-05" description="v2.1.0" tags={["feature"]}>
+## New Features
+
+- Added the new bulk shipment creation endpoint that lets you process up to 100 shipments in a single request.
+- Improved response times for high-volume operations.
+
+````json
+POST https://api.example.com/v2.1/shipments/bulk
+Authorization: Bearer YOUR_API_KEY
+Content-Type: application/json
+
+{
+  "shipments": [
+    {
+      "order_id": "ORD-1001",
+      "pickup_address": "123 Main St",
+      "delivery_address": "456 Oak Ave",
+      "weight": 2.5
+    }
+  ]
+}
+````
+
+</Update>
+
+<Update label="2024-09-20" description="v2.0.0" tags={["breaking"]}>
+## Breaking Changes
+
+- Authentication now requires OAuth 2.0 tokens instead of legacy API keys. Migrate before December 2024 to avoid service disruption.
+- All v1 endpoints remain available but will be deprecated in 2025.
+
+Use the new token endpoint shown below to obtain access credentials.
+
+````bash
+curl -X POST https://auth.example.com/oauth/token \
+  -d "client_id=YOUR_CLIENT_ID" \
+  -d "client_secret=YOUR_CLIENT_SECRET" \
+  -d "grant_type=client_credentials"
+````
+
+</Update>
+
+<Update label="2024-08-15" description="v1.9.0" tags={["improvement"]}>
+## Improvements
+
+- Added support for five new regional carriers across Asia and Europe.
+- Enhanced tracking updates with real-time carrier webhooks.
+
+## Bug Fixes
+
+- Resolved an issue where international shipments occasionally returned incorrect status codes.
+
+</Update>
+
+## Next Steps
+
+Review the full migration guide for v2.0 and test the bulk endpoint in the sandbox environment.
+
+<Columns cols={2}>
+  <Card title="Migration Guide" icon="book-open" href="/authentication" horizontal>
+    Learn how to update your authentication flow for v2.0.
+  </Card>
+  <Card title="API Reference" icon="code" href="/quickstart" horizontal>
+    Explore all available endpoints and parameters.
+  </Card>
+</Columns>

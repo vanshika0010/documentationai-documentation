@@ -1,0 +1,30 @@
+---
+title: Cannot Connect to Shiprocket API
+description: Quick fixes for API connection issues.
+---
+
+## Symptoms
+
+- Error: "Could not connect to api.shiprocket.in"
+- No response from API
+
+## Causes
+
+- Invalid API key
+- Network/firewall blocking requests
+
+## Solution
+
+<Steps>
+  <Step title="Verify API Key">
+    ````bash
+    curl -I -H "Authorization: Bearer YOUR_API_KEY" https://apiv2.shiprocket.in/v1/external/orders
+    ````
+  </Step>
+  <Step title="Check Network">
+    Ensure outbound HTTPS to api.shiprocket.in is allowed.
+  </Step>
+  <Step title="Retry">
+    Wait a minute and try again, or contact support if persistent.
+  </Step>
+</Steps>

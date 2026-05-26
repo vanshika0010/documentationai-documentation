@@ -1,0 +1,23 @@
+---
+title: Sync Orders from Shiprocket
+description: Quickly set up order syncing from Shiprocket External.
+---
+
+## Overview
+
+You can sync your Shiprocket orders into your app.
+
+<Steps>
+  <Step title="Get API Key">
+    See the FAQ for steps to get your API key.
+  </Step>
+  <Step title="Fetch Orders">
+    ````bash
+    curl -H "Authorization: Bearer YOUR_API_KEY" \
+      https://apiv2.shiprocket.in/v1/external/orders
+    ````
+  </Step>
+  <Step title="Process Response">
+    Integrate the JSON response into your system.
+  </Step>
+</Steps>
